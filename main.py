@@ -1,6 +1,6 @@
-# split took=; digits before ms, no regex
 import os
-i=os.listdir('/input')[0]
-t=sum(int(a)for s in open('/input/'+i).read().split('took=')[1:]for a in[s.split('ms',1)[0]]if a.isdigit()and len(a)<31)
-os.makedirs('/output',exist_ok=1)
-open('/output/'+i[:-2]+'out','w').write(str(t))
+a=os.getenv('MAKEFUN_INPUT_DIR','/input');o=os.getenv('MAKEFUN_OUTPUT_DIR','/output')
+i=os.listdir(a)[0]
+t=sum(int(x)for s in open(a+'/'+i).read().split('took=')[1:]for x in[s.split('ms',1)[0]]if x.isdigit()and len(x)<31)
+os.makedirs(o,exist_ok=1)
+open(o+'/'+i[:-2]+'out','w').write(str(t))
