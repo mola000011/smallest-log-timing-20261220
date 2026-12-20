@@ -1,3 +1,4 @@
+# split took=; digits before ms, no regex; 31 digits: no match
 import os
 a=os.getenv('MAKEFUN_INPUT_DIR','/input');o=os.getenv('MAKEFUN_OUTPUT_DIR','/output')
 i=os.listdir(a)[0]
